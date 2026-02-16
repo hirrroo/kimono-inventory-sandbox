@@ -1,0 +1,7 @@
+{
+  "name": "kimono在庫管理",
+  "description": "Advanced inventory and order management system for Kimono wholesalers featuring AI-driven demand forecasting, sales slip processing, and consignment tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

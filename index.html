@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KimonoMaster AI | 和装卸売在庫管理</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'japan-indigo': '#1e293b', // Kachi-iro (Dark Indigo)
+              'japan-blue': '#2e4c6d',   // Ai-iro
+              'japan-red': '#be123c',    // Karakurenai (Deep Red)
+              'japan-gold': '#b45309',   // Kitsune-iro (Fox/Gold)
+              'japan-paper': '#fcfaf2',  // Washi color
+              'japan-ink': '#0f172a',    // Sumi
+            },
+            fontFamily: {
+              sans: ['"Helvetica Neue"', 'Arial', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', 'Meiryo', 'sans-serif'],
+              serif: ['"Zen Old Mincho"', '"Times New Roman"', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #fcfaf2; /* Washi paper off-white */
+      }
+      
+      /* Seigaiha (Blue Ocean Wave) Pattern for Login/Sidebar */
+      .bg-seigaiha {
+        background-color: #1e293b;
+        background-image: 
+          radial-gradient(circle at 100% 150%, #1e293b 24%, #2e4c6d 25%, #2e4c6d 28%, #1e293b 29%, #1e293b 36%, #2e4c6d 36%, #2e4c6d 40%, transparent 40%, transparent),
+          radial-gradient(circle at 0    150%, #1e293b 24%, #2e4c6d 25%, #2e4c6d 28%, #1e293b 29%, #1e293b 36%, #2e4c6d 36%, #2e4c6d 40%, transparent 40%, transparent),
+          radial-gradient(circle at 50%  100%, #2e4c6d 10%, #1e293b 11%, #1e293b 23%, #2e4c6d 24%, #2e4c6d 30%, #1e293b 31%, #1e293b 43%, #2e4c6d 44%, #2e4c6d 50%, #1e293b 51%, #1e293b 63%, #2e4c6d 64%, #2e4c6d 71%, transparent 71%, transparent),
+          radial-gradient(circle at 100% 50%, #2e4c6d 5%, #1e293b 6%, #1e293b 15%, #2e4c6d 16%, #2e4c6d 20%, #1e293b 21%, #1e293b 30%, #2e4c6d 31%, #2e4c6d 35%, #1e293b 36%, #1e293b 45%, #2e4c6d 46%, #2e4c6d 49%, transparent 50%, transparent),
+          radial-gradient(circle at 0    50%, #2e4c6d 5%, #1e293b 6%, #1e293b 15%, #2e4c6d 16%, #2e4c6d 20%, #1e293b 21%, #1e293b 30%, #2e4c6d 31%, #2e4c6d 35%, #1e293b 36%, #1e293b 45%, #2e4c6d 46%, #2e4c6d 49%, transparent 50%, transparent);
+        background-size: 64px 32px;
+      }
+
+      /* Subtle Washi texture for main content */
+      .bg-washi {
+        background-color: #fcfaf2;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2394a3b8' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+
+      /* Custom Form Inputs to be super readable */
+      .wa-input {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0.5rem;
+        transition: all 0.2s;
+      }
+      .wa-input:focus {
+        border-color: #be123c !important;
+        box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.1) !important;
+        outline: none;
+      }
+
+      /* Print specific settings */
+      @media print {
+        body {
+          background-color: #ffffff !important;
+        }
+        body * {
+          visibility: hidden;
+        }
+        #print-area, #print-area * {
+          visibility: visible;
+        }
+        #print-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          background-color: #ffffff !important;
+        }
+        /* Force background graphics for QR codes/colors */
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        /* Hide toolbars and extra UI */
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "qrcode": "https://esm.sh/qrcode@1.5.3"
+  }
+}
+</script>
+</head>
+  <body class="bg-washi text-slate-800 antialiased h-screen overflow-hidden">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
